@@ -185,6 +185,22 @@
   },
   "overrides": {
     "proxy-addr": "^2.0.8",
-    "@nevware21/ts-utils": "^0.14.0"
+    "@nevware21/ts-utils": "^0.14.0",
+    "tar": "^8.0.0",
+    "@jest/reporters": {
+      "glob": "^14.0.6"
+    },
+    "jest-config": {
+      "glob": "^14.0.6"
+    },
+    "jest-runtime": {
+      "glob": "^14.0.6"
+    },
+    "@npmcli/package-json": {
+      "glob": "^14.0.6"
+    },
+    "mocha": {
+      "glob": "^14.0.6"
+    }
   }
 }
