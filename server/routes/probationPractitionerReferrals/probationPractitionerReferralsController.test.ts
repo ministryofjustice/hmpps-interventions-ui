@@ -39,7 +39,6 @@ import ApprovedActionPlanSummary from '../../models/approvedActionPlanSummary'
 import { ActionPlanAppointment } from '../../models/appointment'
 import approvedActionPlanSummary from '../../../testutils/factories/approvedActionPlanSummary'
 import PrisonRegisterService from '../../services/prisonRegisterService'
-import PrisonApiService from '../../services/prisonApiService'
 import { DeliusResponsibleOfficer } from '../../models/delius/deliusResponsibleOfficer'
 import deliusResponsibleOfficerFactory from '../../../testutils/factories/deliusResponsibleOfficer'
 import RamDeliusApiService from '../../services/ramDeliusApiService'
@@ -56,7 +55,6 @@ jest.mock('../../services/assessRisksAndNeedsService')
 jest.mock('../../services/draftsService')
 jest.mock('../../services/prisonRegisterService')
 jest.mock('../../services/ramDeliusApiService')
-jest.mock('../../services/prisonApiService')
 
 const interventionsService = new InterventionsService(
   apiConfig.apis.interventionsService
@@ -70,12 +68,7 @@ const assessRisksAndNeedsService = new MockAssessRisksAndNeedsService() as jest.
 
 const prisonRegisterService = new PrisonRegisterService() as jest.Mocked<PrisonRegisterService>
 
-const prisonApiService = new PrisonApiService() as jest.Mocked<PrisonApiService>
-
-const prisonAndSecuredChildAgencyService = new PrisonAndSecuredChildAgencyService(
-  prisonRegisterService,
-  prisonApiService
-)
+const prisonAndSecuredChildAgencyService = new PrisonAndSecuredChildAgencyService(prisonRegisterService)
 
 const draftsService = {
   createDraft: jest.fn(),
@@ -101,7 +94,6 @@ beforeEach(() => {
       userDataService,
       prisonRegisterService,
       ramDeliusApiService,
-      prisonApiService,
       prisonAndSecuredChildAgencyService,
     },
     userType: AppSetupUserType.serviceProvider,
@@ -560,7 +552,7 @@ describe('GET /probation-practitioner/referrals/:id/details', () => {
     ramDeliusApiService.getResponsibleOfficer.mockResolvedValue(responsibleOfficer)
     interventionsService.getApprovedActionPlanSummaries.mockResolvedValue([])
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     interventionsService.getPrisonerDetails.mockResolvedValue(prisoner.build())
 
     await request(app)
@@ -603,7 +595,7 @@ describe('GET /probation-practitioner/referrals/:id/details', () => {
     ramDeliusApiService.getResponsibleOfficer.mockResolvedValue(responsibleOfficer)
     interventionsService.getApprovedActionPlanSummaries.mockResolvedValue([])
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     interventionsService.getPrisonerDetails.mockResolvedValue(prisoner.build())
 
     await request(app)
@@ -629,7 +621,7 @@ describe('GET /probation-practitioner/referrals/:id/details', () => {
       interventionsService.getSentReferral.mockResolvedValue(sentReferral)
       interventionsService.getApprovedActionPlanSummaries.mockResolvedValue([])
       prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
-      prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+      prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
       interventionsService.getPrisonerDetails.mockResolvedValue(prisoner.build())
 
       await request(app)

@@ -15,7 +15,6 @@ import SentReferral from '../../models/sentReferral'
 import ServiceCategory from '../../models/serviceCategory'
 import InterventionsService from '../../services/interventionsService'
 import PrisonAndSecuredChildAgencyService from '../../services/prisonAndSecuredChildAgencyService'
-import PrisonApiService from '../../services/prisonApiService'
 import PrisonRegisterService from '../../services/prisonRegisterService'
 import ReferenceDataService from '../../services/referenceDataService'
 import appWithAllRoutes, { AppSetupUserType } from '../testutils/appSetup'
@@ -24,7 +23,6 @@ import MockRamDeliusApiService from '../testutils/mocks/mockRamDeliusApiService'
 jest.mock('../../services/interventionsService')
 jest.mock('../../services/ramDeliusApiService')
 jest.mock('../../services/prisonRegisterService')
-jest.mock('../../services/prisonApiService')
 jest.mock('../../services/prisonAndSecuredChildAgencyService')
 jest.mock('../../services/referenceDataService')
 
@@ -32,12 +30,10 @@ const interventionsService = jest.mocked(new InterventionsService(apiConfig.apis
   shallow: true,
 })
 const ramDeliusApiService = jest.mocked(new MockRamDeliusApiService(), { shallow: true })
-const prisonApiService = jest.mocked(new PrisonApiService(), { shallow: true })
 const prisonRegisterService = jest.mocked(new PrisonRegisterService(), { shallow: true })
-const prisonAndSecuredChildAgencyService = jest.mocked(
-  new PrisonAndSecuredChildAgencyService(prisonRegisterService, prisonApiService),
-  { shallow: true }
-)
+const prisonAndSecuredChildAgencyService = jest.mocked(new PrisonAndSecuredChildAgencyService(prisonRegisterService), {
+  shallow: true,
+})
 const referenceDataService = jest.mocked(new ReferenceDataService(), { shallow: true })
 
 let app: Express
@@ -500,7 +496,7 @@ describe('POST /probation-practitioner/referrals/:id/amend-prison-establishment'
     interventionsService.updateSentReferralDetails.mockResolvedValue(referralDetails.build({ referralId: referral.id }))
     ramDeliusApiService.getCaseDetailsByCrn.mockResolvedValue(deliusServiceUser.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(prisonAndSecuredChildAgencyList)
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(prisonAndSecuredChildAgencyList)
 
     const prisonsAndSecuredChildAgencies: PrisonAndSecuredChildAgency[] = []
 

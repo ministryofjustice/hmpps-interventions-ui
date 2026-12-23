@@ -171,14 +171,6 @@ export default {
       },
       agent: new AgentConfig(),
     },
-    prisonApi: {
-      url: get('PRISON_API_URL', 'http://localhost:9091', requiredInProduction),
-      timeout: {
-        response: Number(get('PRISON_API_URL_TIMEOUT_RESPONSE', 5000)),
-        deadline: Number(get('PRISON_API_URL_TIMEOUT_DEADLINE', 5000)),
-      },
-      agent: new AgentConfig(),
-    },
   },
   findAndRefer: {
     url: get('FIND_AND_REFER_URL', 'http://localhost:8092', requiredInProduction),

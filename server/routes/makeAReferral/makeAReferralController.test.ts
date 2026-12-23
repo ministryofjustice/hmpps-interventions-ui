@@ -24,7 +24,6 @@ import expandedDeliusServiceUserFactory from '../../../testutils/factories/expan
 import draftOasysRiskInformation from '../../../testutils/factories/draftOasysRiskInformation'
 import referralDetailsFactory from '../../../testutils/factories/referralDetails'
 import PrisonRegisterService from '../../services/prisonRegisterService'
-import PrisonApiService from '../../services/prisonApiService'
 import ReferenceDataService from '../../services/referenceDataService'
 import MockRamDeliusApiService from '../testutils/mocks/mockRamDeliusApiService'
 import RamDeliusApiService from '../../services/ramDeliusApiService'
@@ -40,7 +39,6 @@ jest.mock('../../services/ramDeliusApiService')
 jest.mock('../../services/assessRisksAndNeedsService')
 jest.mock('../../services/prisonRegisterService')
 jest.mock('../../services/referenceDataService')
-jest.mock('../../services/prisonApiService')
 jest.mock('../../services/auditService', () => ({
   ...jest.requireActual('../../services/auditService'),
   __esModule: true,
@@ -60,12 +58,8 @@ const interventionsService = new InterventionsService(
 const ramDeliusApiService = new MockRamDeliusApiService() as jest.Mocked<RamDeliusApiService>
 const assessRisksAndNeedsService = new MockAssessRisksAndNeedsService() as jest.Mocked<AssessRisksAndNeedsService>
 const prisonRegisterService = new PrisonRegisterService() as jest.Mocked<PrisonRegisterService>
-const prisonApiService = new PrisonApiService() as jest.Mocked<PrisonApiService>
 const referenceDataService = new ReferenceDataService() as jest.Mocked<ReferenceDataService>
-const prisonAndSecuredChildAgencyService = new PrisonAndSecuredChildAgencyService(
-  prisonRegisterService,
-  prisonApiService
-)
+const prisonAndSecuredChildAgencyService = new PrisonAndSecuredChildAgencyService(prisonRegisterService)
 const hmppsAuditClient = new HmppsAuditClient(auditClientConfig) as jest.Mocked<HmppsAuditClient>
 const auditService = new AuditService(hmppsAuditClient) as jest.Mocked<AuditService>
 
@@ -91,7 +85,6 @@ beforeEach(() => {
       ramDeliusApiService,
       assessRisksAndNeedsService,
       prisonRegisterService,
-      prisonApiService,
       referenceDataService,
       prisonAndSecuredChildAgencyService,
       auditService,
@@ -1375,7 +1368,7 @@ describe('GET /referrals/:id/submit-current-location', () => {
       .build({ serviceUser: { firstName: 'Geoffrey', lastName: 'Blue' } })
     interventionsService.getDraftReferral.mockResolvedValue(referral)
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     interventionsService.getPrisonerDetails.mockResolvedValue(prisoner.build())
   })
 
@@ -1409,7 +1402,7 @@ describe('POST /referrals/:id/submit-current-location', () => {
     interventionsService.getDraftReferral.mockResolvedValue(referral)
     const prisonList = prisonFactory.build()
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     interventionsService.getPrisonerDetails.mockResolvedValue(prisoner.build())
   })
 
@@ -1488,7 +1481,7 @@ describe('GET /referrals/:id/confirm-probation-practitioner-details', () => {
     const prisonList = prisonFactory.build()
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
 
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
 
     const officeList = deliusOfficeLocationFactory.officeList()
     referenceDataService.getProbationOffices.mockResolvedValue(officeList)
@@ -1531,7 +1524,7 @@ describe('POST /referrals/:id/confirm-probation-practitioner-details', () => {
     const prisonList = prisonFactory.build()
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
 
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
 
     const officeList = deliusOfficeLocationFactory.officeList()
     referenceDataService.getProbationOffices.mockResolvedValue(officeList)
@@ -1619,7 +1612,7 @@ describe('GET /referrals/:id/confirm-main-point-of-contact', () => {
     const prisonList = prisonFactory.build()
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
 
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
 
     const officeList = deliusOfficeLocationFactory.officeList()
     referenceDataService.getProbationOffices.mockResolvedValue(officeList)
@@ -1662,7 +1655,7 @@ describe('POST /referrals/:id/confirm-main-point-of-contact', () => {
     const prisonList = prisonFactory.build()
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
 
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
 
     const officeList = deliusOfficeLocationFactory.officeList()
     referenceDataService.getProbationOffices.mockResolvedValue(officeList)
@@ -2588,7 +2581,7 @@ describe('GET /referrals/:id/check-all-referral-information', () => {
     ramDeliusApiService.getCaseDetailsByCrn.mockResolvedValue(expandedDeliusServiceUserFactory.build())
     ramDeliusApiService.getConvictionByCrnAndId.mockResolvedValue(conviction)
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
   })
 
   it('displays a summary of the draft referral', async () => {

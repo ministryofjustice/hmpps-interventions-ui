@@ -24,13 +24,11 @@ import ReferAndMonitorAndDeliusMocks from './mockApis/referAndMonitorAndDelius'
 import deliusUserAccess from './testutils/factories/deliusUserAccess'
 import deliusServiceUser from './testutils/factories/deliusServiceUser'
 import deliusUser from './testutils/factories/deliusUser'
-import PrisonApiServiceMocks from './mockApis/prisonApiService'
 
 const wiremock = new Wiremock('http://localhost:9091/__admin')
 const interventionsMocks = new InterventionsServiceMocks(wiremock, '')
 const assessRisksAndNeedsApiMocks = new AssessRisksAndNeedsServiceMocks(wiremock, '')
 const prisonRegisterServiceMocks = new PrisonRegisterServiceMocks(wiremock, '')
-const prisonApiServiceMocks = new PrisonApiServiceMocks(wiremock, '')
 const prisonerOffenderSearchMocks = new PrisonerOffenderSearchMocks(wiremock, '')
 const referAndMonitorAndDeliusMocks = new ReferAndMonitorAndDeliusMocks(wiremock, '')
 
@@ -121,7 +119,7 @@ export default async function setUpMocks(): Promise<void> {
       })
     }),
     prisonRegisterServiceMocks.stubGetPrisons(prisonFactory.build()),
-    prisonApiServiceMocks.stubGetSecuredChildAgencies(secureChildrenAgenciesFactory.build()),
+    prisonRegisterServiceMocks.stubGetSecuredChildAgencies(secureChildrenAgenciesFactory.build()),
     prisonerOffenderSearchMocks.stubGetPrisonerById(prisonerFactory.build()),
     referAndMonitorAndDeliusMocks.stubSentReferral(),
     referAndMonitorAndDeliusMocks.stubGetCrnUserAccess(deliusUserAccess.build()),

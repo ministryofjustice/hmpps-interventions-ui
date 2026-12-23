@@ -16,25 +16,21 @@ import prisonAndSecuredChildFactory from '../../../testutils/factories/secureChi
 import prisonFactory from '../../../testutils/factories/prison'
 import MockRamDeliusApiService from '../testutils/mocks/mockRamDeliusApiService'
 import PrisonAndSecuredChildAgencyService from '../../services/prisonAndSecuredChildAgencyService'
-import PrisonApiService from '../../services/prisonApiService'
 import PrisonRegisterService from '../../services/prisonRegisterService'
 import PrisonAndSecuredChildAgency from '../../models/prisonAndSecureChildAgency'
 
 jest.mock('../../services/interventionsService')
 jest.mock('../../services/ramDeliusApiService')
 jest.mock('../../services/prisonRegisterService')
-jest.mock('../../services/prisonApiService')
 jest.mock('../../services/prisonAndSecuredChildAgencyService')
 
 const interventionsService = new InterventionsService(
   apiConfig.apis.interventionsService
 ) as jest.Mocked<InterventionsService>
 const ramDeliusApiService = new MockRamDeliusApiService() as jest.Mocked<RamDeliusApiService>
-const prisonApiService = new PrisonApiService() as jest.Mocked<PrisonApiService>
 const prisonRegisterService = new PrisonRegisterService() as jest.Mocked<PrisonRegisterService>
 const prisonAndSecuredChildAgencyService = new PrisonAndSecuredChildAgencyService(
-  prisonRegisterService,
-  prisonApiService
+  prisonRegisterService
 ) as jest.Mocked<PrisonAndSecuredChildAgencyService>
 
 let app: Express

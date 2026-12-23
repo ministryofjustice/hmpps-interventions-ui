@@ -11,14 +11,11 @@ import { ListStyle } from '../../../utils/summaryList'
 import { CurrentLocationType } from '../../../models/draftReferral'
 import PrisonRegisterService from '../../../services/prisonRegisterService'
 import PrisonAndSecuredChildAgency from '../../../models/prisonAndSecureChildAgency'
-import PrisonApiService from '../../../services/prisonApiService'
 import prisoner from '../../../../testutils/factories/prisoner'
 
 jest.mock('../../../services/prisonRegisterService')
-jest.mock('../../../services/prisonApiService')
 
 const prisonRegisterService = new PrisonRegisterService() as jest.Mocked<PrisonRegisterService>
-const prisonApiService = new PrisonApiService() as jest.Mocked<PrisonApiService>
 
 describe(CheckAllReferralInformationPresenter, () => {
   const parameterisedDraftReferralFactory = draftReferralFactory.params({
@@ -45,7 +42,7 @@ describe(CheckAllReferralInformationPresenter, () => {
   const prisonerDetails = prisoner.build()
   const loggedInUser = loggedInUserFactory.build()
   prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
-  prisonApiService.getSecureChildrenAgencies.mockResolvedValue(prisonAndSecuredChildAgencyList)
+  prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(prisonAndSecuredChildAgencyList)
 
   const prisonsAndSecuredChildAgencies: PrisonAndSecuredChildAgency[] = []
 

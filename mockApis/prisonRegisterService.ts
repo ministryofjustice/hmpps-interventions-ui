@@ -26,4 +26,25 @@ export default class PrisonRegisterServiceMocks {
       },
     })
   }
+
+  stubGetSecuredChildAgencies = async (responseJson: unknown): Promise<unknown> => {
+    return this.wiremock.stubFor({
+      request: {
+        method: 'GET',
+        urlPathPattern: `${this.mockPrefix}/api/agencies/type/SCH`,
+        queryParameters: {
+          activeOnly: {
+            equalTo: 'true',
+          },
+        },
+      },
+      response: {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        jsonBody: responseJson,
+      },
+    })
+  }
 }
