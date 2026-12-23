@@ -21,7 +21,6 @@ import DraftsService from '../../services/draftsService'
 import ReferenceDataService from '../../services/referenceDataService'
 import UserDataService from '../../services/userDataService'
 import PrisonRegisterService from '../../services/prisonRegisterService'
-import PrisonApiService from '../../services/prisonApiService'
 import PrisonAndSecuredChildAgencyService from '../../services/prisonAndSecuredChildAgencyService'
 import MockRamDeliusApiService from './mocks/mockRamDeliusApiService'
 import AuditService from '../../services/auditService'
@@ -132,7 +131,6 @@ export default function appWithAllRoutes({
     referenceDataService: {} as ReferenceDataService,
     userDataService: {} as UserDataService,
     prisonRegisterService: {} as PrisonRegisterService,
-    prisonApiService: {} as PrisonApiService,
     prisonAndSecuredChildAgencyService: {} as PrisonAndSecuredChildAgencyService,
     auditService: new AuditService(
       new HmppsAuditClient({ enabled: false, queueUrl: '', region: 'eu-west-2', serviceName: 'test' })

@@ -6,7 +6,6 @@ import AssessRisksAndNeedsService from './services/assessRisksAndNeedsService'
 import HmppsAuthService from './services/hmppsAuthService'
 import InterventionsService from './services/interventionsService'
 import PrisonAndSecuredChildAgencyService from './services/prisonAndSecuredChildAgencyService'
-import PrisonApiService from './services/prisonApiService'
 import PrisonRegisterService from './services/prisonRegisterService'
 import RamDeliusApiService from './services/ramDeliusApiService'
 import AuditService from './services/auditService'
@@ -25,11 +24,7 @@ const interventionsService = new InterventionsService(config.apis.interventionsS
 const assessRisksAndNeedsService = new AssessRisksAndNeedsService(assessRisksAndNeedsRestClient)
 const referenceDataService = new ReferenceDataService()
 const prisonRegisterService = new PrisonRegisterService()
-const prisonApiService = new PrisonApiService()
-const prisonAndSecuredChildAgencyService = new PrisonAndSecuredChildAgencyService(
-  prisonRegisterService,
-  prisonApiService
-)
+const prisonAndSecuredChildAgencyService = new PrisonAndSecuredChildAgencyService(prisonRegisterService)
 const auditService = new AuditService(hmppsAuditClient)
 
 const app = createApp(
@@ -39,7 +34,6 @@ const app = createApp(
   assessRisksAndNeedsService,
   referenceDataService,
   prisonRegisterService,
-  prisonApiService,
   prisonAndSecuredChildAgencyService,
   redisClient,
   auditService

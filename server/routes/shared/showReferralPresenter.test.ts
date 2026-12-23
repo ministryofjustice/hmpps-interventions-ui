@@ -14,17 +14,14 @@ import prisonFactory from '../../../testutils/factories/prison'
 import securedChildAgency from '../../../testutils/factories/secureChildAgency'
 import { CurrentLocationType } from '../../models/draftReferral'
 import PrisonRegisterService from '../../services/prisonRegisterService'
-import PrisonApiService from '../../services/prisonApiService'
 import deliusResponsibleOfficerFactory from '../../../testutils/factories/deliusResponsibleOfficer'
 import { RamDeliusUser } from '../../models/delius/deliusUser'
 import PrisonAndSecuredChildAgency from '../../models/prisonAndSecureChildAgency'
 import prisoner from '../../../testutils/factories/prisoner'
 
 jest.mock('../../services/prisonRegisterService')
-jest.mock('../../services/prisonApiService')
 
 const prisonRegisterService = new PrisonRegisterService() as jest.Mocked<PrisonRegisterService>
-const prisonApiService = new PrisonApiService() as jest.Mocked<PrisonApiService>
 
 describe(ShowReferralPresenter, () => {
   const intervention = interventionFactory.build()
@@ -69,7 +66,7 @@ describe(ShowReferralPresenter, () => {
   const prisonList = prisonFactory.build()
   const prisonAndSecuredChildAgencyList = securedChildAgency.build()
   prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
-  prisonApiService.getSecureChildrenAgencies.mockResolvedValue(prisonAndSecuredChildAgencyList)
+  prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(prisonAndSecuredChildAgencyList)
 
   const prisonsAndSecuredChildAgencies: PrisonAndSecuredChildAgency[] = []
 

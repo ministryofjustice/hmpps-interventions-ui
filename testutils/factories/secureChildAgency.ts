@@ -1,5 +1,5 @@
 import { Factory } from 'fishery'
-import SecureChildrenAgencies from '../../server/models/prisonApi/secureChildrenAgencies'
+import SecureChildrenAgencies from '../../server/models/prisonRegister/secureChildrenAgencies'
 
 class SecureChildrenAgenciesFactory extends Factory<SecureChildrenAgencies[]> {}
 

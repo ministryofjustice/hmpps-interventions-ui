@@ -1,19 +1,15 @@
 import logger from '../../log'
 import PrisonAndSecuredChildAgency from '../models/prisonAndSecureChildAgency'
-import PrisonApiService from './prisonApiService'
 import PrisonRegisterService from './prisonRegisterService'
 
 export default class PrisonAndSecuredChildAgencyService {
-  constructor(
-    private readonly prisonRegisterService: PrisonRegisterService,
-    private readonly prisonApiService: PrisonApiService
-  ) {}
+  constructor(private readonly prisonRegisterService: PrisonRegisterService) {}
 
   async getPrisonsAndSecureChildAgencies(token: string): Promise<PrisonAndSecuredChildAgency[]> {
     logger.info(`Combining prisons and secure child agencies`)
 
     const prisons = await this.prisonRegisterService.getPrisons()
-    const securedChildAgencies = await this.prisonApiService.getSecureChildrenAgencies(token)
+    const securedChildAgencies = await this.prisonRegisterService.getSecureChildrenAgencies(token)
 
     const prisonsAndSecuredChildAgencies: PrisonAndSecuredChildAgency[] = []
 

@@ -12,7 +12,6 @@ import DraftsService from '../services/draftsService'
 import ReferenceDataService from '../services/referenceDataService'
 import UserDataService from '../services/userDataService'
 import PrisonRegisterService from '../services/prisonRegisterService'
-import PrisonApiService from '../services/prisonApiService'
 import RamDeliusApiService from '../services/ramDeliusApiService'
 import PrisonAndSecuredChildAgencyService from '../services/prisonAndSecuredChildAgencyService'
 import AuditService, { AuditAction } from '../services/auditService'
@@ -27,7 +26,6 @@ export interface Services {
   referenceDataService: ReferenceDataService
   userDataService: UserDataService
   prisonRegisterService: PrisonRegisterService
-  prisonApiService: PrisonApiService
   prisonAndSecuredChildAgencyService: PrisonAndSecuredChildAgencyService
   auditService: AuditService
 }

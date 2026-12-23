@@ -40,7 +40,6 @@ import SentReferralSummaries from '../../models/sentReferralSummaries'
 import DraftsService from '../../services/draftsService'
 import InterventionsService from '../../services/interventionsService'
 import PrisonAndSecuredChildAgencyService from '../../services/prisonAndSecuredChildAgencyService'
-import PrisonApiService from '../../services/prisonApiService'
 import PrisonRegisterService from '../../services/prisonRegisterService'
 import MockedHmppsAuthService from '../../services/testutils/hmppsAuthServiceSetup'
 import UserDataService from '../../services/userDataService'
@@ -56,7 +55,6 @@ jest.mock('../../services/hmppsAuthService')
 jest.mock('../../services/assessRisksAndNeedsService')
 jest.mock('../../services/draftsService')
 jest.mock('../../services/prisonRegisterService')
-jest.mock('../../services/prisonApiService')
 jest.mock('../../services/ramDeliusApiService')
 jest.mock('../../services/referenceDataService')
 jest.mock('../../services/userDataService')
@@ -77,12 +75,7 @@ const assessRisksAndNeedsService = jest.mocked(new MockAssessRisksAndNeedsServic
 
 const prisonRegisterService = jest.mocked(new PrisonRegisterService(), { shallow: true })
 
-const prisonApiService = jest.mocked(new PrisonApiService(), { shallow: true })
-
-const prisonAndSecuredChildAgencyService = new PrisonAndSecuredChildAgencyService(
-  prisonRegisterService,
-  prisonApiService
-)
+const prisonAndSecuredChildAgencyService = new PrisonAndSecuredChildAgencyService(prisonRegisterService)
 
 const userDataService = jest.mocked(new UserDataService(createClient()), { shallow: true })
 
@@ -103,7 +96,6 @@ beforeEach(() => {
       userDataService,
       prisonRegisterService,
       ramDeliusApiService,
-      prisonApiService,
       prisonAndSecuredChildAgencyService,
     },
     userType: AppSetupUserType.serviceProvider,
@@ -118,7 +110,7 @@ afterEach(() => {
 describe('GET /service-provider/dashboard', () => {
   it('displays a list of my cases', async () => {
     const referrals = [sentReferralSummariesFactory.build()]
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
     const page = pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>
 
@@ -193,7 +185,7 @@ describe('GET /service-provider/dashboard/my-cases', () => {
     const page = pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>
 
     interventionsService.getSentReferralsForUserTokenPaged.mockResolvedValue(page)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
     await request(app)
       .get('/service-provider/dashboard/my-cases')
@@ -271,7 +263,7 @@ describe('GET /service-provider/dashboard/all-open-cases', () => {
     const page = pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>
 
     interventionsService.getSentReferralsForUserTokenPaged.mockResolvedValue(page)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -290,7 +282,7 @@ describe('GET /service-provider/dashboard/all-open-cases', () => {
     const page = pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>
 
     interventionsService.getSentReferralsForUserTokenPaged.mockResolvedValue(page)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -321,7 +313,7 @@ describe('GET /service-provider/dashboard/all-open-cases', () => {
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>)
     })
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -348,7 +340,7 @@ describe('GET /service-provider/dashboard/all-open-cases', () => {
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>)
     })
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -369,7 +361,7 @@ describe('GET /service-provider/dashboard/all-open-cases', () => {
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent([]).build() as Page<SentReferralSummaries>)
     })
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -397,7 +389,7 @@ describe('GET /service-provider/dashboard/all-open-cases', () => {
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent([]).build() as Page<SentReferralSummaries>)
     })
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -432,7 +424,7 @@ describe('GET /service-provider/dashboard/all-open-cases', () => {
       .build({ totalPages: 2, totalElements: 2 }) as Page<SentReferralSummaries>
 
     interventionsService.getSentReferralsForUserTokenPaged.mockResolvedValue(page)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -481,7 +473,7 @@ describe('GET /service-provider/dashboard/all-open-cases', () => {
     const page = pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>
 
     interventionsService.getSentReferralsForUserTokenPaged.mockResolvedValue(page)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -509,7 +501,7 @@ describe('GET /service-provider/dashboard/unassigned-cases', () => {
     const page = pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>
 
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     interventionsService.getSentReferralsForUserTokenPaged.mockResolvedValue(page)
     await request(app)
       .get('/service-provider/dashboard/unassigned-cases')
@@ -540,7 +532,7 @@ describe('GET /service-provider/dashboard/unassigned-cases', () => {
     ]
     const prisonList = prisonFactory.build()
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>)
     })
@@ -567,7 +559,7 @@ describe('GET /service-provider/dashboard/unassigned-cases', () => {
     ]
     const prisonList = prisonFactory.build()
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>)
     })
@@ -589,7 +581,7 @@ describe('GET /service-provider/dashboard/unassigned-cases', () => {
 
     const prisonList = prisonFactory.build()
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent([]).build() as Page<SentReferralSummaries>)
     })
@@ -617,7 +609,7 @@ describe('GET /service-provider/dashboard/unassigned-cases', () => {
     const searchText = ''
     const prisonList = prisonFactory.build()
     prisonRegisterService.getPrisons.mockResolvedValue(prisonList)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent([]).build() as Page<SentReferralSummaries>)
     })
@@ -697,7 +689,7 @@ describe('GET /service-provider/dashboard/completed-cases', () => {
     const page = pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>
 
     interventionsService.getSentReferralsForUserTokenPaged.mockResolvedValue(page)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -729,7 +721,7 @@ describe('GET /service-provider/dashboard/completed-cases', () => {
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>)
     })
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -756,7 +748,7 @@ describe('GET /service-provider/dashboard/completed-cases', () => {
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent(referrals).build() as Page<SentReferralSummaries>)
     })
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -777,7 +769,7 @@ describe('GET /service-provider/dashboard/completed-cases', () => {
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent([]).build() as Page<SentReferralSummaries>)
     })
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -805,7 +797,7 @@ describe('GET /service-provider/dashboard/completed-cases', () => {
     interventionsService.getSentReferralsForUserTokenPaged.mockImplementation(() => {
       return Promise.resolve(pageFactory.pageContent([]).build() as Page<SentReferralSummaries>)
     })
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
 
     await request(app)
@@ -927,7 +919,7 @@ describe('GET /service-provider/referrals/:id/details', () => {
     assessRisksAndNeedsService.getSupplementaryRiskInformation.mockResolvedValue(supplementaryRiskInformation)
     assessRisksAndNeedsService.getRiskSummary.mockResolvedValue(riskSummary)
     ramDeliusApiService.getResponsibleOfficer.mockResolvedValue(responsibleOfficer)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
     interventionsService.getPrisonerDetails.mockResolvedValue(prisoner.build())
 
@@ -975,7 +967,7 @@ describe('GET /service-provider/referrals/:id/details', () => {
     assessRisksAndNeedsService.getSupplementaryRiskInformation.mockResolvedValue(supplementaryRiskInformation)
     assessRisksAndNeedsService.getRiskSummary.mockResolvedValue(riskSummary)
     ramDeliusApiService.getResponsibleOfficer.mockResolvedValue(responsibleOfficer)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
     interventionsService.getPrisonerDetails.mockResolvedValue(prisoner.build())
 
@@ -1027,7 +1019,7 @@ describe('GET /service-provider/referrals/:id/details', () => {
     assessRisksAndNeedsService.getSupplementaryRiskInformation.mockResolvedValue(supplementaryRiskInformation)
     assessRisksAndNeedsService.getRiskSummary.mockResolvedValue(riskSummary)
     ramDeliusApiService.getResponsibleOfficer.mockResolvedValue(responsibleOfficer)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
     interventionsService.getPrisonerDetails.mockResolvedValue(prisoner.build())
 
@@ -1083,7 +1075,7 @@ describe('GET /service-provider/referrals/:id/details', () => {
     assessRisksAndNeedsService.getSupplementaryRiskInformation.mockResolvedValue(supplementaryRiskInformation)
     assessRisksAndNeedsService.getRiskSummary.mockResolvedValue(riskSummary)
     ramDeliusApiService.getResponsibleOfficer.mockResolvedValue(responsibleOfficer)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
     interventionsService.getPrisonerDetails.mockResolvedValue(prisoner.build())
 
@@ -1138,7 +1130,7 @@ describe('GET /service-provider/referrals/:id/details', () => {
     assessRisksAndNeedsService.getSupplementaryRiskInformation.mockResolvedValue(supplementaryRiskInformation)
     assessRisksAndNeedsService.getRiskSummary.mockResolvedValue(riskSummary)
     ramDeliusApiService.getResponsibleOfficer.mockResolvedValue(responsibleOfficer)
-    prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+    prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
     prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
     interventionsService.getPrisonerDetails.mockResolvedValue(prisoner.build())
 
@@ -1165,7 +1157,7 @@ describe('GET /service-provider/referrals/:id/details', () => {
 
   describe('when the referral has been assigned to a caseworker', () => {
     it('mentions the assigned caseworker', async () => {
-      prisonApiService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
+      prisonRegisterService.getSecureChildrenAgencies.mockResolvedValue(secureChildAgency.build())
       prisonRegisterService.getPrisons.mockResolvedValue(prisonFactory.build())
       sentReferral = sentReferralFactory.assigned().build()
       interventionsService.getSentReferral.mockResolvedValue(sentReferral)

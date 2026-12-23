@@ -28,7 +28,6 @@ import healthcheck from './services/healthCheck'
 import HmppsAuthService from './services/hmppsAuthService'
 import InterventionsService from './services/interventionsService'
 import PrisonAndSecuredChildAgencyService from './services/prisonAndSecuredChildAgencyService'
-import PrisonApiService from './services/prisonApiService'
 import PrisonRegisterService from './services/prisonRegisterService'
 import RamDeliusApiService from './services/ramDeliusApiService'
 import ReferenceDataService from './services/referenceDataService'
@@ -54,7 +53,6 @@ export default function createApp(
   assessRisksAndNeedsService: AssessRisksAndNeedsService,
   referenceDataService: ReferenceDataService,
   prisonRegisterService: PrisonRegisterService,
-  prisonApiService: PrisonApiService,
   prisonAndSecuredChildAgencyService: PrisonAndSecuredChildAgencyService,
   redisClient: ReturnType<typeof createClient>,
   auditService: AuditService
@@ -266,7 +264,6 @@ export default function createApp(
     referenceDataService,
     userDataService,
     prisonRegisterService,
-    prisonApiService,
     prisonAndSecuredChildAgencyService,
     auditService,
   }
